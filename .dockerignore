@@ -1,0 +1,17 @@
+.git
+node_modules
+.env
+.env.example
+__pycache__
+*.pyc
+*.db
+*.sqlite
+*.sqlite3
+.DS_Store
+docker-compose.yml
+docker-run-screenshot.png
+docker-api-smoke.txt
+*.log
+npm-debug.log
+yarn-error.log
+prisma/migrations/*.sql

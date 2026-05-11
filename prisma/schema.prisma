@@ -1,0 +1,114 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  ADMIN
+  OPERATOR
+  AFTER_SALES
+}
+
+enum SerialStatus {
+  generated
+  printed
+  bound
+  voided
+}
+
+enum PrintJobStatus {
+  pending
+  confirmed
+  cancelled
+}
+
+enum ScanType {
+  internal
+  public
+}
+
+model users {
+  id            String    @id @default(uuid())
+  username      String    @unique
+  password_hash String
+  role          UserRole
+  name          String
+  created_at    DateTime  @default(now())
+  updated_at    DateTime  @updatedAt
+
+  @@map("users")
+}
+
+model code_rules {
+  id              String    @id @default(uuid())
+  name            String
+  prefix          String
+  pattern         String
+  description     String?
+  created_by_id   String
+  created_at      DateTime  @default(now())
+  updated_at      DateTime  @updatedAt
+
+  serial_numbers  serial_numbers[]
+
+  @@map("code_rules")
+}
+
+model serial_numbers {
+  id              String      @id @default(uuid())
+  serial_no       String      @unique
+  status          SerialStatus  @default(generated)
+  code_rule_id    String
+  product_model   String?
+  batch_no        String?
+  created_at      DateTime    @default(now())
+  updated_at      DateTime    @updatedAt
+
+  code_rule       code_rules  @relation(fields: [code_rule_id], references: [id])
+  print_jobs      print_jobs?
+
+  @@map("serial_numbers")
+}
+
+model print_jobs {
+  id              String          @id @default(uuid())
+  serial_number_id String         @unique
+  status          PrintJobStatus  @default(pending)
+  created_by_id   String
+  confirmed_by_id String?
+  created_at      DateTime        @default(now())
+  confirmed_at    DateTime?
+
+  serial_number   serial_numbers  @relation(fields: [serial_number_id], references: [id])
+
+  @@map("print_jobs")
+}
+
+model scan_events {
+  id              String    @id @default(uuid())
+  serial_no       String
+  scan_type       ScanType
+  source          String
+  result          String
+  scanned_by_id  String?
+  scanned_at      DateTime  @default(now())
+
+  @@map("scan_events")
+}
+
+model audit_logs {
+  id              String    @id @default(uuid())
+  entity_type     String
+  entity_id       String
+  action          String
+  before_value    String?
+  after_value     String?
+  operator_id     String?
+  created_at      DateTime  @default(now())
+
+  @@map("audit_logs")
+}

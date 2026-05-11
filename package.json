@@ -1,0 +1,27 @@
+{
+  "name": "serial-number-lifecycle-system",
+  "version": "1.0.0",
+  "description": "条码标签与序列号生命周期系统 MVP",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "prisma:migrate": "npx prisma migrate dev",
+    "prisma:seed": "node prisma/seed.js",
+    "prisma:generate": "npx prisma generate"
+  },
+  "dependencies": {
+    "@fastify/jwt": "^8.0.0",
+    "@prisma/client": "^5.10.0",
+    "bcryptjs": "^2.4.3",
+    "fastify": "^4.26.0",
+    "uuid": "^9.0.1"
+  },
+  "devDependencies": {
+    "prisma": "^5.10.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
